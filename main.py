@@ -4,38 +4,48 @@ from game.game_engine import GameEngine
 # Initialize pygame/Start application
 pygame.init()
 
-# Screen dimensions
+# SCREEN dimensions
 WIDTH, HEIGHT = 800, 600
 SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Ping Pong - Pygame Version")
 
 # Colors
-WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 
 # Clock
 clock = pygame.time.Clock()
 FPS = 60
 
-# Game loop
+# Game engine
 engine = GameEngine(WIDTH, HEIGHT)
 
 def main():
     running = True
     while running:
-        SCREEN.fill(BLACK)
+        # Handle quit event
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
+        # Fill background
+        SCREEN.fill(BLACK)
+
+        # Update game logic
         engine.handle_input()
         engine.update()
-        engine.render(SCREEN)
 
+        # Render game frame
+        engine.render(SCREEN)
         pygame.display.flip()
+
+        # Check for win condition
+        engine.check_game_over(SCREEN)
+
+        # Cap FPS
         clock.tick(FPS)
 
     pygame.quit()
 
 if __name__ == "__main__":
     main()
+
